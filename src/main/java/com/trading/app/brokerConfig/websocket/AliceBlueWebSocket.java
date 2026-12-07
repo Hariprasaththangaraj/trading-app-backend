@@ -166,6 +166,8 @@ public class AliceBlueWebSocket {
                         // to AliceBlue through the same WebSocket session.
                         subscribeDepth(session);
                     }
+                    // Display the Last Traded Price received from AliceBlue.
+                    System.out.println("LTP : " + wsResponse);
                 }
                 // =========================================================
                 // 2. INITIAL DEPTH RESPONSE
@@ -188,6 +190,19 @@ public class AliceBlueWebSocket {
                     // Display the instrument token so that we know
                     // which instrument this depth response belongs to.
 //                    System.out.println("Token : " + depthResponse.getToken());
+                }
+                else if ("tf".equals(type)) {
+                    // Convert the JSON depth response into our
+                    // MarketDepthResponse Java object.
+                    MarketDepthResponse depthResponse = jsonValue.readValue(response, MarketDepthResponse.class);
+                    System.out.println(">>> Market Depth Acknowledgement");
+                    // Display the Last Traded Price received from AliceBlue.
+                    System.out.println("LTP : " + depthResponse.getLastTradedPrice());
+                    //Getting data to supply other places
+                    marketDataService.publishMarketData(depthResponse);
+                    // Display the instrument token so that we know
+                    // which instrument this depth response belongs to.
+                    System.out.println("Token : " + depthResponse.getToken());
                 }
                 // =========================================================
                 // 3. LIVE DEPTH FEED
