@@ -80,7 +80,8 @@ public class AliceBlueWebSocket {
         HttpEntity<WebSocketDTO> requestEntity = new HttpEntity<>(entity, headers);
         ResponseEntity<WebSocketSessionResponse> rs = restTemplate.exchange(Constant.BASE_URL + Constant.WEBSOCKET_CREATE_URL, HttpMethod.POST, requestEntity, WebSocketSessionResponse.class);
         if (rs.getStatusCode()==HttpStatus.OK) {
-            connectWebSocket();
+            //Disabled websocket
+//            connectWebSocket();
         }
         System.out.println("END : Creating Web Socket Session Create!!!");
     }
@@ -243,10 +244,10 @@ public class AliceBlueWebSocket {
     StandardWebSocketClient webSocketClient = new StandardWebSocketClient();
 
     //Initiating Websocket Connection
-    public void connectWebSocket() {
-        webSocketClient.execute(handler, WEBSOCKET_URL);
-        System.out.println("WebSocket connection initiated...");
-    }
+//    public void connectWebSocket() {
+//        webSocketClient.execute(handler, WEBSOCKET_URL);
+//        System.out.println("WebSocket connection initiated...");
+//    }
 
     /**
      * @param session

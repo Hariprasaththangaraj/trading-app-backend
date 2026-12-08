@@ -1,15 +1,8 @@
 package com.trading.app.optionchain.service;
 
-import com.trading.app.datapublisher.MarketDataEvent;
-import org.springframework.context.event.EventListener;
-import org.springframework.stereotype.Service;
+import com.trading.app.optionchain.model.OptionChain;
+import com.trading.app.optionchain.model.OptionChainResponse;
 
-@Service
-public class OptionsGammaScanner {
-
-
-    @EventListener
-    void getOptionsGammaDetails(MarketDataEvent event){
-
-    }
+public interface OptionsGammaScanner {
+    OptionChainResponse getUnderLyingoptionChain(OptionChain optionChain);
 }

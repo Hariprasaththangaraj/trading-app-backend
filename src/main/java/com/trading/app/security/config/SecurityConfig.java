@@ -30,10 +30,20 @@ public class SecurityConfig {
         http.cors(org.springframework.security.config.Customizer.withDefaults());
         JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(jwtService);
         http.csrf(csrf ->
-                csrf.disable()).sessionManagement(
+                        csrf.disable()).sessionManagement(
                         session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+//                .authorizeHttpRequests(auth ->
+//                        auth.requestMatchers("/api/auth/signup", "/api/auth/login").permitAll().requestMatchers(HttpMethod.GET, "/callback").permitAll()
+//
+//                                // Temporary: Option Chain testing only
+//                                .requestMatchers("/optionChain/**").permitAll()
+
+//                                .anyRequest().authenticated()).addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+
                 .authorizeHttpRequests(auth ->
-                        auth.requestMatchers("/api/auth/signup", "/api/auth/login").permitAll().requestMatchers(HttpMethod.GET, "/callback").permitAll().anyRequest().authenticated()).addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+                        auth.anyRequest().permitAll()
+                );
+
         return http.build();
     }
 }
